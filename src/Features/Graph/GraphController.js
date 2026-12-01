@@ -385,14 +385,19 @@ function GraphController({ impactMode }) {
                     display: !headerMode || impactMode ? "block" : "none",
                 }}
             >
-                <Link reloadDocument to={"https://newvisionresearch.org"}>
+                <Link
+                    reloadDocument
+                    to="https://newvisionresearch.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     <Image
                         style={{
                             width: "5rem",
                             zIndex: 1,
                         }}
                         src="../NVR1-TC.png"
-                        alt="logo"
+                        alt="New Vision Research (opens in a new tab)"
                         fluid
                     />
                 </Link>

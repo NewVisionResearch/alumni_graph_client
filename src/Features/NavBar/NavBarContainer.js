@@ -15,13 +15,17 @@ function NavBarContainer({
     return (
         <Navbar expand="md">
             <Container fluid>
-                <Navbar.Brand href="https://newvisionresearch.org">
+                <Navbar.Brand
+                    href="https://newvisionresearch.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     <img
                         src="../NVR1-TC.png"
                         width="101"
                         height="76"
                         className="d-inline-block align-top"
-                        alt="New Vision Research Logo"
+                        alt="New Vision Research (opens in a new tab)"
                     />
                 </Navbar.Brand>
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
