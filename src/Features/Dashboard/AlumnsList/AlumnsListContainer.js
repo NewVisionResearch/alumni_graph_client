@@ -4,6 +4,7 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Spinner from "react-bootstrap/Spinner";
 
+import ExportResearchersButton from "./ExportResearchersButton";
 import { byLastName } from "../../../services/sorts";
 
 import "./styles/AlumnsList.css";
@@ -38,6 +39,7 @@ function AlumnsListContainer({
                     </Col>
                 </Form.Group>
             </Form>
+            <ExportResearchersButton disabled={isAlumnListLoading} />
             {isAlumnListLoading ? (
                 <div className="d-flex justify-content-center">
                     <Spinner
