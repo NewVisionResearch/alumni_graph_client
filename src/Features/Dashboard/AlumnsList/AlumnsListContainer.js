@@ -21,8 +21,8 @@ function AlumnsListContainer({
     return (
         <div className="alumns-list">
             <h1 className="text-center m-2">Your Researchers</h1>
-            <Form className="m-2">
-                <Form.Group as={Row}>
+            <Form className="m-2" onSubmit={(event) => event.preventDefault()}>
+                <Form.Group as={Row} controlId="researcher-list-search">
                     <Form.Label column sm={3}>
                         Search List:{" "}
                     </Form.Label>
