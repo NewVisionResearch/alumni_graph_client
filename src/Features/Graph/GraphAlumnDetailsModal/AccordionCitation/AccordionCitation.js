@@ -1,3 +1,4 @@
+import CitationAuthors from "../../../../Components/CitationAuthors";
 import React from "react";
 import Accordion from "react-bootstrap/Accordion";
 
@@ -28,7 +29,7 @@ function AccordionCitation({
 
     const decideClassName = (author) => {
         /* remove NOT and associated name term from alumnSearchQuery */
-        const splitAlumnSearchQuery = alumnSearchQuery.split(" ");
+        const splitAlumnSearchQuery = (alumnSearchQuery || "").split(" ");
         let filteredAndSplitAlumnSearchQuery = [];
 
         for (
@@ -81,12 +82,12 @@ function AccordionCitation({
         }
 
         // get author last name
-        const [authorLastName, authorRemainingInitials] = author.split(" ");
-        const authorFirstInitial = authorRemainingInitials[0];
+        const [authorLastName, authorRemainingInitials] = author.trim().split(/\s+/);
+        const authorFirstInitial = authorRemainingInitials?.[0];
 
         const coauthorsLastNames = () => {
             const lastNames = coauthors.map((coauthor) => {
-                const coauthorLastName = coauthor.split(" ");
+                const coauthorLastName = coauthor.trim().split(/\s+/);
                 return coauthorLastName[coauthorLastName.length - 1];
             });
             return lastNames;
@@ -95,43 +96,13 @@ function AccordionCitation({
         /* select appropriate class name */
         if (
             splitAlumnNames.includes(author) ||
-            splitAlumnNames.includes(`${authorLastName} ${authorFirstInitial}`)
+            (authorFirstInitial && splitAlumnNames.includes(`${authorLastName} ${authorFirstInitial}`))
         ) {
             return "alumn";
         } else if (coauthorsLastNames().includes(authorLastName)) {
             return "coauthor";
         } else {
             return "non-alumn";
-        }
-    };
-
-    const highlightAlumns = (authors) => {
-        let count = 0;
-        if (authors.length) {
-            let authorsArray = authors
-                .slice(0, authors.length - 1)
-                .map((author) => (
-                    <span
-                        key={`${publication.id + count++}_${author}`}
-                        className={decideClassName(author)}
-                    >
-                        {author + ", "}
-                    </span>
-                ));
-
-            let author = authors[authors.length - 1];
-            authorsArray = authorsArray.concat(
-                <span
-                    key={`${publication.id + count++}_${author}`}
-                    className={decideClassName(author)}
-                >
-                    {author}
-                </span>
-            );
-
-            return authorsArray;
-        } else {
-            return [];
         }
     };
 
@@ -144,7 +115,7 @@ function AccordionCitation({
             <Accordion.Body>
                 {
                     <p>
-                        {highlightAlumns(authors)}.{" "}
+                        <CitationAuthors authors={authors} authorClass={decideClassName} />.{" "}
                         {
                             <a
                                 href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}`}

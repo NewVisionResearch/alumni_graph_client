@@ -1,3 +1,4 @@
+import CitationAuthors from "../../../../../Components/CitationAuthors";
 import dashToDate from "../../../../../services/conversions";
 
 function FullCitation({ alumnName, publication, coauthors }) {
@@ -17,10 +18,10 @@ function FullCitation({ alumnName, publication, coauthors }) {
     const displayDate = dashToDate(pubdate).split("-")[0];
 
     const decideClassName = (author) => {
-        const splitName = alumnName.split(" ");
+        const splitName = (alumnName || "").split(" ");
         const first = splitName[0];
         const last = splitName[splitName.length - 1];
-        const [authorLast, initials] = author.split(" ");
+        const [authorLast, initials] = author.trim().split(/\s+/);
         const coauthorsLastNames = () => {
             let lastNames = coauthors.map((ca) => {
                 let splitName = ca.split(" ");
@@ -29,7 +30,7 @@ function FullCitation({ alumnName, publication, coauthors }) {
             return lastNames;
         };
 
-        if (authorLast === last && initials[0] === first[0]) {
+        if (authorLast === last && initials && initials[0] === first[0]) {
             return "alumn";
         } else if (coauthorsLastNames().includes(authorLast)) {
             return "coauthor";
@@ -38,40 +39,10 @@ function FullCitation({ alumnName, publication, coauthors }) {
         }
     };
 
-    const highlightAlumns = (authors) => {
-        let count = 0;
-        if (authors.length) {
-            let authorsArray = authors
-                .slice(0, authors.length - 1)
-                .map((author) => (
-                    <span
-                        key={`${publication.id + count++}_${author}`}
-                        className={decideClassName(author)}
-                    >
-                        {author + ", "}
-                    </span>
-                ));
-
-            let author = authors[authors.length - 1];
-            authorsArray = authorsArray.concat(
-                <span
-                    key={`${publication.id + count++}_${author}`}
-                    className={decideClassName(author)}
-                >
-                    {author}
-                </span>
-            );
-
-            return authorsArray;
-        } else {
-            return [];
-        }
-    };
-
     return (
         <div className="publication-list mx-4">
             <p>
-                {highlightAlumns(authors)}.{" "}
+                <CitationAuthors authors={authors} authorClass={decideClassName} />.{" "}
                 {
                     <a
                         href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}`}
